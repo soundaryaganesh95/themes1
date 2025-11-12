@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+       /* Basic Reset and Variables (Good practice) */
+       :root {
+    --primary-color: #4b0082; /* Deep violet/purple */
+    --link-color: white;
+    --active-underline: #8aff8a; /* Light green/yellow for the underline */
+    --hover-background: #f0f2f5; /* Light grey for dropdown hover */
+    --dark-purple: #4a338a; /* Header background color */
+    --text-dark: #444;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* 1. Header and Container Styling */
+.navbar-header {
+    background-color: var(--dark-purple);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    padding: 10px 0;
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo {
+    color: var(--link-color);
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+    font-family: sans-serif; 
+    letter-spacing: 0.5px;
+}
+
+/* --- Navigation Links (UL/LI) --- */
+.nav-links ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.nav-links li {
+    padding: 0 15px;
+    position: relative; /* KEY: For dropdown positioning */
+}
+
+.nav-link {
+    color: var(--link-color);
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 10px 0;
+    display: block;
+    position: relative; 
+}
+
+/* Underline Styles (Active/Hover) */
+.nav-link:after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    background-color: var(--active-underline); 
+    bottom: -5px; 
+    left: 0;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.nav-link:hover:after {
+    transform: scaleX(1);
+}
+
+.themes-link:after,
+.templates-link:after {
+    transform: scaleX(1);
+}
+
+/* --- Dropdown Menu Styles (Horizontal Layout) --- */
+.dropdown-content {
+    /* KEY 1: Hiding and Positioning the Container */
+    visibility: hidden; /* Use visibility for cleaner transition effect */
+    opacity: 0; 
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    
+    position: absolute;
+    top: 100%; 
+    left: 50%;
+    transform: translateX(-50%); 
+    
+    z-index: 10;
+    
+    /* KEY 2: Appearance and Layout */
+    background-color: white; 
+    border-radius: 4px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    padding: 15px 20px; 
+    list-style: none;
+    
+    display: flex; /* Define the internal layout as horizontal columns */
+    flex-wrap: nowrap; 
+    gap: 40px; 
+}
+
+/* 🔑 KEY 3: The Hover Trigger - Only show when hovering the parent li */
+.dropdown:hover .dropdown-content {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Style for the list items inside the dropdown (the columns) */
+.dropdown-content li {
+    padding: 0; 
+    width: auto; 
+    flex-shrink: 0; 
+    position: unset; 
+}
+
+.dropdown-content a {
+    color: var(--text-dark); 
+    padding: 5px 0; 
+    font-size: 16px;
+    font-weight: normal;
+    white-space: nowrap; 
+    display: block;
+}
+
+.dropdown-content a:after {
+    content: none; 
+}
+
+.dropdown-content a:hover {
+    background-color: transparent;
+    color: var(--dark-purple); 
+}
+
+/* --- Nav Icons --- */
+.nav-icons {
+    display: flex;
+    align-items: center;
+    font-size: 1.5em; 
+}
+
+.nav-icons a {
+    color: var(--link-color);
+    text-decoration: none;
+    margin-left: 20px;
+    transition: color 0.3s;
+}
+
+.nav-icons a:hover {
+    color: lightgray;
+}
+/* --- Hero Section Styling --- */
+.hero-section {
+    /* Use a background image property to simulate the uploaded image */
+    background-image: url('marketagency (14).jpg'); /* Replace with actual background image if available */
+    background-color: #5d3f9b; /* Dark purple fallback */
+    background-size: cover;
+    background-position: center;
+    min-height: 550px; /* Adjust height as needed */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-overlay {
+    /* Optional: semi-transparent overlay to ensure text readability */
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(60, 47, 100, 0.7); /* Dark semi-transparent color */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.hero-content {
+    text-align: center;
+    color: white;
+    max-width: 900px;
+    padding: 0 15px;
+}
+
+.hero-title-top {
+    font-size: 36px;
+    font-weight: 500;
+    margin-bottom: 5px;
+    opacity: 0.8; /* Slightly subdued */
+}
+
+.hero-title-main {
+    font-size: 56px;
+    font-weight: 700;
+    margin: 10px 0 40px;
+}
+
+/* --- Search/Input Form Styling --- */
+.hero-search-form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 650px;
+    margin: 0 auto;
+    background-color: white;
+    border-radius: 50px; /* Oval shape */
+    padding: 8px; /* Padding inside the oval container */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.search-icon {
+    font-size: 20px;
+    color: #888;
+    margin: 0 15px 0 10px;
+    flex-shrink: 0;
+}
+
+.hero-search-input {
+    flex-grow: 1;
+    padding: 10px 5px;
+    font-size: 18px;
+    border: none;
+    outline: none;
+    color: #333;
+    background: transparent;
+}
+
+.hero-search-input::placeholder {
+    color: #aaa;
+}
+
+.hero-search-button {
+    padding: 12px 30px;
+    font-size: 18px;
+    font-weight: 600;
+    background-color: #8ac13f; /* Green button color */
+    color: white;
+    border: none;
+    border-radius: 50px; /* Matches the form's oval shape */
+    cursor: pointer;
+    transition: background-color 0.2s;
+    flex-shrink: 0;
+}
+
+.hero-search-button:hover {
+    background-color: #78a937;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 900px) {
+    .hero-title-main {
+        font-size: 40px;
+    }
+    .hero-title-top {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-title-main {
+        font-size: 30px;
+        margin-bottom: 30px;
+    }
+    .hero-title-top {
+        font-size: 24px;
+    }
+    .hero-search-form {
+        flex-direction: column;
+        border-radius: 10px; /* Less aggressively rounded when stacked */
+        max-width: 95%;
+        padding: 15px;
+    }
+    .search-icon {
+        display: none; /* Hide icon when stacked */
+    }
+    .hero-search-input {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 10px;
+        padding: 15px 10px;
+        border-bottom: 1px solid #ddd;
+    }
+    .hero-search-button {
+        width: 100%;
+        border-radius: 8px;
+        padding: 15px 30px;
+    }
+}
+/* --- Contact Section Styling --- */
+.contact-section {
+    padding: 80px 20px;
+    background-color: #f7f7f7; /* Light gray background */
+}
+
+.contact-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.contact-title {
+    font-size: 32px;
+    font-weight: 600;
+    color: #2a3a5b; /* Dark blue/navy color */
+    margin-bottom: 10px;
+}
+
+.contact-subtitle {
+    font-size: 18px;
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 50px;
+}
+
+/* --- Contact Cards Layout --- */
+.contact-cards-grid {
+    display: grid;
+    /* Three equal columns */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px;
+    padding: 0 10px;
+}
+
+.contact-card {
+    background-color: white;
+    padding: 40px 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e0e0e0;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Icon Styling --- */
+.contact-icon-bg {
+    width: 70px;
+    height: 70px;
+    background-color: #e0f2ff; /* Very light blue background */
+    border-radius: 50%; /* Circular shape */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.contact-icon {
+    font-size: 30px;
+    color: #4c8bf5; /* Bright blue icon color */
+}
+
+/* --- Text Styling --- */
+.contact-card-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2a3a5b;
+    margin: 0 0 10px 0;
+}
+
+.contact-card-text {
+    font-size: 16px;
+    color: #555;
+    margin: 0 0 10px 0;
+    line-height: 1.4;
+    min-height: 40px; /* Helps keep card heights consistent */
+}
+
+.contact-detail {
+    font-size: 16px;
+    font-weight: 600;
+    color: #4c8bf5; /* Highlight detail in blue */
+    margin: 0;
+}
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .contact-cards-grid {
+        grid-template-columns: 1fr; /* Stack cards vertically on smaller screens */
+        gap: 20px;
+    }
+}
+/* --- Contact Form Header Styling --- */
+.contact-form-header {
+    padding: 60px 20px 40px; /* Padding above and below the text */
+    background-color: #f7f9fc; /* Very light blue/off-white background */
+    text-align: center;
+}
+
+.contact-header-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.contact-header-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #2a3a5b; /* Dark blue/navy color */
+    margin-bottom: 10px;
+}
+
+.contact-header-subtitle {
+    font-size: 18px;
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+/* --- Contact Form Body Styling --- */
+.contact-form-body {
+    padding: 0 20px 80px; /* Adjust padding to separate from elements below */
+    background-color: #f7f9fc; /* Matches the header background */
+}
+
+.contact-form-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.main-contact-form {
+    padding-top: 20px;
+}
+
+/* --- Form Group Styling --- */
+.form-group {
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-size: 18px;
+    font-weight: 600;
+    color: #2a3a5b; /* Dark blue/navy color */
+    margin-bottom: 8px;
+}
+
+/* --- Two-Column Layout for Name Fields --- */
+.form-row-two-col {
+    display: flex;
+    gap: 30px;
+}
+
+.form-row-two-col .form-group {
+    flex: 1; /* Makes each column take up equal space */
+}
+
+/* --- Input Field Styling --- */
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    border: none;
+    outline: none;
+    background-color: #a0dfff; /* Light blue background color */
+    color: #000; /* Black text color */
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box; /* Includes padding in the element's total width and height */
+}
+
+/* Make Textarea resizeable vertically only */
+.form-group textarea {
+    resize: vertical;
+}
+
+/* Add a subtle focus effect */
+.form-group input:focus,
+.form-group textarea:focus {
+    background-color: #90d8ff; /* Slightly darker blue on focus */
+    box-shadow: 0 0 0 3px rgba(76, 139, 245, 0.5); /* Blue glow */
+}
+
+/* --- Submit Button Styling (Example) --- */
+.submit-button {
+    width: 100%;
+    padding: 18px;
+    background-color: #4c8bf5; /* Blue submit button */
+    color: white;
+    font-size: 20px;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.2s;
+}
+
+.submit-button:hover {
+    background-color: #3878e8;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 600px) {
+    .form-row-two-col {
+        flex-direction: column; /* Stack name fields on small screens */
+        gap: 0;
+    }
+}
+/* --- FAQ Header Styling --- */
+.faq-header-section {
+    padding: 80px 20px 40px; /* Generous top padding, reduced bottom padding before content */
+    background-color: #f7f9fc; /* Very light blue/off-white background */
+    text-align: center;
+}
+
+.faq-header-content {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.faq-header-title {
+    font-size: 38px;
+    font-weight: 700;
+    color: #2a3a5b; /* Dark blue/navy color */
+    margin-bottom: 10px;
+}
+
+.faq-header-subtitle {
+    font-size: 18px;
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+/* --- FAQ Accordion Section Styling --- */
+.faq-accordion-section {
+    padding: 0px 20px 80px; /* Adjust padding to sit nicely below the header */
+    background-color: #f7f9fc; /* Matches the header background */
+}
+
+.faq-accordion-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* --- Accordion Item Styling --- */
+.accordion-item {
+    margin-bottom: 15px;
+    border-radius: 12px;
+    overflow: hidden; /* Ensures answer content is clipped when collapsed */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    background: linear-gradient(90deg, #5d3f9b, #934edc); /* Purple gradient */
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.accordion-item:hover {
+    transform: translateY(-3px);
+}
+
+/* Question Header */
+.accordion-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.accordion-question h3 {
+    margin: 0;
+    flex-grow: 1;
+}
+
+.caret-icon {
+    font-size: 20px;
+    margin-left: 15px;
+    transition: transform 0.3s ease;
+}
+
+/* Answer Content */
+.accordion-answer {
+    max-height: 0; /* Initially hidden */
+    overflow: hidden;
+    padding: 0 25px;
+    transition: max-height 0.4s ease-out, padding 0.4s ease-out; /* Smooth transition */
+}
+
+.accordion-answer p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0 0 20px 0; /* Bottom margin for paragraph when visible */
+    padding-top: 10px; /* Padding above the text to separate from question */
+    color: #e0e0e0; /* Lighter text color for answer */
+}
+
+.accordion-answer a {
+    color: #a0dfff; /* Light blue link color in answer */
+    text-decoration: none;
+}
+
+.accordion-answer a:hover {
+    text-decoration: underline;
+}
+
+/* --- Hover/Active State for Accordion Items --- */
+.accordion-item:hover .accordion-answer,
+.accordion-item:focus .accordion-answer { /* Added focus for keyboard accessibility */
+    max-height: 200px; /* Adjust as needed for your longest answer */
+    padding-bottom: 20px; /* Add bottom padding when expanded */
+    /* You might remove padding: 0 25px; from .accordion-answer if this covers it */
+}
+
+.accordion-item:hover .caret-icon,
+.accordion-item:focus .caret-icon { /* Rotate caret on hover/focus */
+    transform: rotate(180deg);
+}
+
+
+/* --- FAQ Footer --- */
+.faq-footer {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 1px solid #e0e0e0; /* Subtle separator line */
+}
+
+.faq-footer-text {
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.help-center-button {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    color: #555;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: all 0.2s ease;
+}
+
+.help-center-button:hover {
+    background-color: #f0f0f0;
+    border-color: #aaa;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 600px) {
+    .accordion-question {
+        font-size: 18px;
+        padding: 18px 20px;
+    }
+    .accordion-answer p {
+        font-size: 15px;
+        margin: 0 0 15px 0;
+    }
+    .faq-footer-text {
+        font-size: 16px;
+    }
+    .help-center-button {
+        padding: 10px 20px;
+        font-size: 15px;
+    }
+}
+/* --- Support CTA Section Styling --- */
+.support-cta-section {
+    padding: 40px 20px 80px; /* Adjust padding to separate from other sections */
+    background-color: #f7f9fc; /* Matches the FAQ/Contact background */
+}
+
+.support-cta-card {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 50px 40px;
+    border-radius: 15px;
+    text-align: center;
+    color: white;
+    
+    /* Purple Gradient Background (as seen in the image) */
+    background: linear-gradient(135deg, #5d3f9b 0%, #934edc 100%); 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Checkmark Icon at the Top --- */
+.cta-checkmark {
+    margin-bottom: 20px;
+}
+
+.cta-checkmark .fas {
+    font-size: 40px;
+    color: #8ac13f; /* Bright green checkmark color */
+}
+
+/* --- Title and Description --- */
+.cta-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.cta-description {
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 90%;
+    margin: 0 auto 30px;
+    color: #e0e0e0; /* Lighter white for body text */
+}
+
+/* --- Features List at the Bottom --- */
+.cta-features {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* Allows features to wrap on smaller screens */
+    gap: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2); /* Subtle white line separator */
+}
+
+.feature-item {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+.feature-item .check-icon {
+    font-size: 16px;
+    color: #8ac13f; /* Bright green checkmark color */
+    margin-right: 8px;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 700px) {
+    .support-cta-card {
+        padding: 40px 20px;
+    }
+    .cta-features {
+        flex-direction: column; /* Stack features vertically on small screens */
+        gap: 10px;
+    }
+    .feature-item {
+        justify-content: center;
+    }
+}
+/* Spacer for demonstration - remove in a real project */
+div[style="min-height: 80vh;"] {
+    flex-grow: 1; /* Pushes footer down */
+}
+
+.site-footer {
+    background-color: #4a338a; /* Dark purple background for the footer */
+    color: #ffffff;
+    padding: 60px 0 20px 0; /* Top, Right/Left, Bottom padding */
+    font-size: 15px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap; /* Allows columns to wrap on smaller screens */
+    margin-bottom: 40px;
+}
+
+.footer-brand {
+    flex: 1; /* Allow brand column to take more space if available */
+    min-width: 200px; /* Minimum width for the brand column */
+    margin-bottom: 30px; /* Space for responsive layout */
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: #ffffff;
+}
+
+.footer-column {
+    flex: 1; /* Each column takes equal space */
+    min-width: 150px; /* Minimum width for each column */
+    margin-bottom: 30px; /* Space for responsive layout */
+}
+
+.footer-column h3 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #ffffff;
+    text-decoration: underline; /* Underline for column headers */
+    text-underline-offset: 8px; /* Space between text and underline */
+    text-decoration-thickness: 1px; /* Thickness of underline */
+    text-decoration-color: rgba(255, 255, 255, 0.4); /* Lighter underline color */
+}
+
+.footer-nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-nav-list li {
+    margin-bottom: 12px;
+}
+
+.footer-nav-list a {
+    color: #cccccc; /* Lighter text for links */
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-nav-list a:hover {
+    color: #ffffff; /* White on hover */
+    text-decoration: underline;
+}
+
+/* --- Social Links Styling --- */
+.social-links {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+    justify-content: flex-start; /* Align social icons to the left */
+}
+
+.social-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background-color: #6a57ae; /* Slightly lighter purple for social icons */
+    border-radius: 8px; /* Rounded square shape */
+    color: white;
+    font-size: 18px;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.social-icon:hover {
+    background-color: #8a70d8; /* Even lighter purple on hover */
+    transform: translateY(-3px);
+}
+
+/* --- Footer Bottom (Copyright) --- */
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.2); /* Separator line */
+    padding-top: 25px;
+    text-align: center;
+    color: #cccccc;
+    margin-top: 20px;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    .footer-top {
+        flex-direction: column; /* Stack columns vertically */
+        align-items: center; /* Center items when stacked */
+    }
+    .footer-brand, .footer-column {
+        min-width: unset; /* Remove min-width to allow full width */
+        width: 100%;
+        text-align: center;
+        margin-bottom: 40px; /* More space between stacked sections */
+    }
+    .footer-column h3 {
+        text-align: center; /* Center header for stacked columns */
+    }
+    .footer-nav-list {
+        text-align: center; /* Center list items */
+    }
+    .social-links {
+        justify-content: center; /* Center social icons */
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 24px;
+    }
+    .site-footer {
+        padding: 40px 0 15px 0;
+    }
+}
+</style>
+</head>
+<body>
+    <header class="navbar-header">
+        <div class="navbar-container">
+            <a href="#" class="logo">Thememarket</a>
+            
+            <nav class="nav-links">
+                <ul>
+                    <li><a href="#" class="nav-link active" style="color: white;">Home</a></li>
+                    
+                    <li class="dropdown themes-dropdown">
+                        <a href="themes.html" class="nav-link themes-link" style="color: white;">Themes</a>
+                        <ul class="dropdown-content themes-menu">
+                            <li><a href="#">Business Themes</a></li>
+                            <li><a href="#">Portfolio Themes</a></li>
+                            <li><a href="#">Blog Themes</a></li>
+                            <li><a href="#">E - Commerce Themes</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="dropdown templates-dropdown">
+                        <a href="template.html" class="nav-link templates-link" style="color: white;">Templates</a>
+                        <ul class="dropdown-content templates-menu">
+                            <li><a href="#">Landing Page Templates</a></li>
+                            <li><a href="#">Portfolio Templates</a></li>
+                            <li><a href="#">E-commerce Templates</a></li>
+                            <li><a href="#">Resume Templates</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li><a href="about.html" class="nav-link" style="color: white;">About Us</a></li>
+                    <li><a href="contact.html" class="nav-link" style="color: white;">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="nav-icons">
+                <a href="icon.html" class="icon-link" style="color: white;">👤</a>
+                <a href="addtocart.html" class="icon-link">🛒</a>
+            </div>
+        </div>
+    </header> 
+    <section class="hero-section">
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <h1 class="hero-title-top">Creative Solutions for <br> Modern Brands.</h1>
+                
+                <h2 class="hero-title-main">Empowering Creators Worldwide</h2>
+                
+                <form class="hero-search-form">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" 
+                           placeholder="Search for WordPress, E commerce..." 
+                           class="hero-search-input"
+                           aria-label="Search for themes">
+                    <button type="submit" class="hero-search-button">Search</button>
+                </form>
+            </div>
+        </div>
+    </section> 
+    <section class="contact-section">
+        <div class="contact-container">
+            
+            <h2 class="contact-title">Get In Touch</h2>
+            <p class="contact-subtitle">
+                Have questions or need assistance? We're here to help. Reach out to us through any <br>
+                of the following channels.
+            </p>
+    
+            <div class="contact-cards-grid">
+                
+                <div class="contact-card">
+                    <div class="contact-icon-bg">
+                        <i class="fas fa-envelope contact-icon"></i>
+                    </div>
+                    <h3 class="contact-card-title">Email Us</h3>
+                    <p class="contact-card-text">Our team is here to help</p>
+                    <p class="contact-detail">support@marketplace.com</p>
+                </div>
+    
+                <div class="contact-card">
+                    <div class="contact-icon-bg">
+                        <i class="fas fa-phone contact-icon"></i>
+                    </div>
+                    <h3 class="contact-card-title">Call Us</h3>
+                    <p class="contact-card-text">Mon-Fri from 9am to 6pm</p>
+                    <p class="contact-detail">+1 (555) 123-4567</p>
+                </div>
+    
+                <div class="contact-card">
+                    <div class="contact-icon-bg">
+                        <i class="fas fa-comments contact-icon"></i>
+                    </div>
+                    <h3 class="contact-card-title">Live Chat</h3>
+                    <p class="contact-card-text">Get instant support</p>
+                    <p class="contact-detail">Average response: 2 minutes</p>
+                </div>
+    
+            </div>
+            
+        </div>
+    </section>
+    <section class="contact-form-header">
+        <div class="contact-header-content">
+            <h2 class="contact-header-title">Send Us a Message</h2>
+            <p class="contact-header-subtitle">
+                Fill out the form below and we'll get back to you as soon as possible.
+            </p>
+        </div>
+    </section>
+    <section class="contact-form-body">
+        <div class="contact-form-container">
+            <form class="main-contact-form">
+                
+                <div class="form-row-two-col">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                    </div>
+                </div>
+    
+                <div class="form-group">
+                    <label for="emailAddress">Email Address</label>
+                    <input type="email" id="emailAddress" name="emailAddress" required>
+                </div>
+    
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="6" required></textarea>
+                </div>
+    
+                <button type="submit" class="submit-button">Send Message</button>
+                
+            </form>
+        </div>
+    </section>
+    <section class="faq-header-section">
+        <div class="faq-header-content">
+            <h2 class="faq-header-title">Frequently Asked Questions</h2>
+            <p class="faq-header-subtitle">
+                Quick answers to common questions
+            </p>
+        </div>
+    </section>
+    <section class="faq-accordion-section">
+        <div class="faq-accordion-container">
+    
+            <div class="accordion-item" tabindex="0"> <div class="accordion-question">
+                    <h3>What are your support hours?</h3>
+                    <i class="fas fa-chevron-down caret-icon"></i>
+                </div>
+                <div class="accordion-answer">
+                    <p>Our support team is available Monday through Friday, 9:00 AM to 6:00 PM EST. We also monitor emails on weekends and will respond as soon as possible.</p>
+                </div>
+            </div>
+    
+            <div class="accordion-item" tabindex="0">
+                <div class="accordion-question">
+                    <h3>How quickly will I get a response?</h3>
+                    <i class="fas fa-chevron-down caret-icon"></i>
+                </div>
+                <div class="accordion-answer">
+                    <p>Response times vary by department: Sales inquiries within 2 hours, Support tickets within 4 hours, and General inquiries within 24 hours during business days.</p>
+                </div>
+            </div>
+    
+            <div class="accordion-item" tabindex="0">
+                <div class="accordion-question">
+                    <h3>Do you offer phone support?</h3>
+                    <i class="fas fa-chevron-down caret-icon"></i>
+                </div>
+                <div class="accordion-answer">
+                    <p>Yes! Phone support is available for Business plan subscribers. All other customers can reach us via email, live chat, or our contact form.</p>
+                </div>
+            </div>
+    
+            <div class="accordion-item" tabindex="0">
+                <div class="accordion-question">
+                    <h3>Can I schedule a demo or consultation?</h3>
+                    <i class="fas fa-chevron-down caret-icon"></i>
+                </div>
+                <div class="accordion-answer">
+                    <p>Absolutely! Contact our sales team at <a href="mailto:sales@marketplace.com">sales@marketplace.com</a> to schedule a personalized demo or consultation session.</p>
+                </div>
+            </div>
+    
+            <div class="accordion-item" tabindex="0">
+                <div class="accordion-question">
+                    <h3>Where is your company located?</h3>
+                    <i class="fas fa-chevron-down caret-icon"></i>
+                </div>
+                <div class="accordion-answer">
+                    <p>Our headquarters is located in San Francisco, CA, but we have a global remote team serving customers in over 150 countries.</p>
+                </div>
+            </div>
+            
+            <div class="faq-footer">
+                <p class="faq-footer-text">Still have questions?</p>
+                <a href="#" class="help-center-button">Visit help Center</a>
+            </div>
+    
+        </div>
+    </section>
+    <section class="support-cta-section">
+        <div class="support-cta-card">
+            
+            <div class="cta-checkmark">
+                <i class="fas fa-check-circle"></i> 
+            </div>
+    
+            <h2 class="cta-title">We're Here to Help</h2>
+    
+            <p class="cta-description">
+                Our dedicated support team is committed to providing you with the best experience. 
+                Whether you need technical assistance, have sales questions, or just want to say hello, 
+                we're always happy to hear from you.
+            </p>
+    
+            <div class="cta-features">
+                <p class="feature-item">
+                    <i class="fas fa-check-circle check-icon"></i> 24-hour response time
+                </p>
+                <p class="feature-item">
+                    <i class="fas fa-check-circle check-icon"></i> Expert support team
+                </p>
+                <p class="feature-item">
+                    <i class="fas fa-check-circle check-icon"></i> Multiple contact options
+                </p>
+            </div>
+    
+        </div>
+    </section>
+    <div style="min-height: 80vh;"></div> 
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h2 class="logo">ThemeMarket</h2>
+                    <ul class="footer-nav-list">
+                        <li><a href="#">All Items</a></li>
+                        <li><a href="#">WordPress Themes</a></li>
+                        <li><a href="#">HTML Templates</a></li>
+                        <li><a href="#">UI Templates</a></li>
+                        <li><a href="#">Plugins</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul class="footer-nav-list">
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul class="footer-nav-list">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Forums</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul class="footer-nav-list">
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">License Agreement</a></li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2023 ThemeMarket. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+       /* Basic Reset and Variables (Good practice) */
+       :root {
+    --primary-color: #4b0082; /* Deep violet/purple */
+    --link-color: white;
+    --active-underline: #8aff8a; /* Light green/yellow for the underline */
+    --hover-background: #f0f2f5; /* Light grey for dropdown hover */
+    --dark-purple: #4a338a; /* Header background color */
+    --text-dark: #444;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* 1. Header and Container Styling */
+.navbar-header {
+    background-color: var(--dark-purple);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    padding: 10px 0;
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo {
+    color: var(--link-color);
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+    font-family: sans-serif; 
+    letter-spacing: 0.5px;
+}
+
+/* --- Navigation Links (UL/LI) --- */
+.nav-links ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.nav-links li {
+    padding: 0 15px;
+    position: relative; /* KEY: For dropdown positioning */
+}
+
+.nav-link {
+    color: var(--link-color);
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 10px 0;
+    display: block;
+    position: relative; 
+}
+
+/* Underline Styles (Active/Hover) */
+.nav-link:after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    background-color: var(--active-underline); 
+    bottom: -5px; 
+    left: 0;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.nav-link:hover:after {
+    transform: scaleX(1);
+}
+
+.themes-link:after,
+.templates-link:after {
+    transform: scaleX(1);
+}
+
+/* --- Dropdown Menu Styles (Horizontal Layout) --- */
+.dropdown-content {
+    /* KEY 1: Hiding and Positioning the Container */
+    visibility: hidden; /* Use visibility for cleaner transition effect */
+    opacity: 0; 
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    
+    position: absolute;
+    top: 100%; 
+    left: 50%;
+    transform: translateX(-50%); 
+    
+    z-index: 10;
+    
+    /* KEY 2: Appearance and Layout */
+    background-color: white; 
+    border-radius: 4px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    padding: 15px 20px; 
+    list-style: none;
+    
+    display: flex; /* Define the internal layout as horizontal columns */
+    flex-wrap: nowrap; 
+    gap: 40px; 
+}
+
+/* 🔑 KEY 3: The Hover Trigger - Only show when hovering the parent li */
+.dropdown:hover .dropdown-content {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Style for the list items inside the dropdown (the columns) */
+.dropdown-content li {
+    padding: 0; 
+    width: auto; 
+    flex-shrink: 0; 
+    position: unset; 
+}
+
+.dropdown-content a {
+    color: var(--text-dark); 
+    padding: 5px 0; 
+    font-size: 16px;
+    font-weight: normal;
+    white-space: nowrap; 
+    display: block;
+}
+
+.dropdown-content a:after {
+    content: none; 
+}
+
+.dropdown-content a:hover {
+    background-color: transparent;
+    color: var(--dark-purple); 
+}
+
+/* --- Nav Icons --- */
+.nav-icons {
+    display: flex;
+    align-items: center;
+    font-size: 1.5em; 
+}
+
+.nav-icons a {
+    color: var(--link-color);
+    text-decoration: none;
+    margin-left: 20px;
+    transition: color 0.3s;
+}
+
+.nav-icons a:hover {
+    color: lightgray;
+}
+/* --- Hero Section Styling --- */
+.hero-section {
+    /* Use a background image property to simulate the uploaded image */
+    background-image: url('marketagency (14).jpg'); /* Replace with actual background image if available */
+    background-color: #5d3f9b; /* Dark purple fallback */
+    background-size: cover;
+    background-position: center;
+    min-height: 550px; /* Adjust height as needed */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-overlay {
+    /* Optional: semi-transparent overlay to ensure text readability */
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(60, 47, 100, 0.7); /* Dark semi-transparent color */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.hero-content {
+    text-align: center;
+    color: white;
+    max-width: 900px;
+    padding: 0 15px;
+}
+
+.hero-title-top {
+    font-size: 36px;
+    font-weight: 500;
+    margin-bottom: 5px;
+    opacity: 0.8; /* Slightly subdued */
+}
+
+.hero-title-main {
+    font-size: 56px;
+    font-weight: 700;
+    margin: 10px 0 40px;
+}
+
+/* --- Search/Input Form Styling --- */
+.hero-search-form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 650px;
+    margin: 0 auto;
+    background-color: white;
+    border-radius: 50px; /* Oval shape */
+    padding: 8px; /* Padding inside the oval container */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.search-icon {
+    font-size: 20px;
+    color: #888;
+    margin: 0 15px 0 10px;
+    flex-shrink: 0;
+}
+
+.hero-search-input {
+    flex-grow: 1;
+    padding: 10px 5px;
+    font-size: 18px;
+    border: none;
+    outline: none;
+    color: #333;
+    background: transparent;
+}
+
+.hero-search-input::placeholder {
+    color: #aaa;
+}
+
+.hero-search-button {
+    padding: 12px 30px;
+    font-size: 18px;
+    font-weight: 600;
+    background-color: #8ac13f; /* Green button color */
+    color: white;
+    border: none;
+    border-radius: 50px; /* Matches the form's oval shape */
+    cursor: pointer;
+    transition: background-color 0.2s;
+    flex-shrink: 0;
+}
+
+.hero-search-button:hover {
+    background-color: #78a937;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 900px) {
+    .hero-title-main {
+        font-size: 40px;
+    }
+    .hero-title-top {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-title-main {
+        font-size: 30px;
+        margin-bottom: 30px;
+    }
+    .hero-title-top {
+        font-size: 24px;
+    }
+    .hero-search-form {
+        flex-direction: column;
+        border-radius: 10px; /* Less aggressively rounded when stacked */
+        max-width: 95%;
+        padding: 15px;
+    }
+    .search-icon {
+        display: none; /* Hide icon when stacked */
+    }
+    .hero-search-input {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 10px;
+        padding: 15px 10px;
+        border-bottom: 1px solid #ddd;
+    }
+    .hero-search-button {
+        width: 100%;
+        border-radius: 8px;
+        padding: 15px 30px;
+    }
+}
+/* --- Metrics Section Styling --- */
+.metrics-section {
+    padding: 40px 20px 80px;
+    background-color: #ffffff; /* White background */
+}
+
+.metrics-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.section-divider {
+    border: none;
+    height: 1px;
+    background-color: #e0e0e0;
+    margin: 0 auto 30px;
+    width: 100%;
+    max-width: 900px; /* Matches the width implied by the image */
+}
+
+.metrics-title {
+    font-size: 32px;
+    font-weight: 600;
+    color: #2a3a5b; /* Dark blue/navy color */
+    margin-bottom: 50px;
+}
+
+/* --- Metric Cards Layout --- */
+.metric-cards-grid {
+    display: grid;
+    /* 4 columns for desktop, responsive fallback below */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 30px;
+    padding: 0 10px;
+}
+
+.metric-card {
+    background-color: white;
+    padding: 30px 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f0f0f0;
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.metric-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Icon Styling --- */
+.metric-icon-bg {
+    width: 70px;
+    height: 70px;
+    background-color: #f0fff0; /* Very light green background */
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.metric-icon {
+    font-size: 30px;
+    color: #8ac13f; /* Bright green icon color */
+}
+
+/* --- Text Styling --- */
+.metric-number {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2a3a5b; /* Dark blue/navy color */
+    margin: 0 0 5px 0;
+}
+
+.metric-label {
+    font-size: 16px;
+    color: #666;
+    margin: 0;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) {
+    .metric-cards-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns on medium screens */
+    }
+}
+
+@media (max-width: 576px) {
+    .metric-cards-grid {
+        grid-template-columns: 1fr; /* Stack cards on small screens */
+    }
+    .metrics-title {
+        font-size: 28px;
+    }
+}
+/* --- Pillars Section Styling --- */
+.pillars-section {
+    padding: 80px 20px 40px; /* Padding for the main content */
+    background-color: #f7f7f7; /* Very light gray/off-white background */
+}
+
+.pillars-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* --- Three-Pillar Grid Layout --- */
+.pillars-grid {
+    display: grid;
+    /* Three equal columns */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.pillar-card {
+    background-color: white;
+    padding: 40px 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e0e0e0;
+    text-align: center;
+    transition: transform 0.3s ease;
+    min-height: 300px; /* Ensures all cards have roughly the same height visually */
+}
+
+.pillar-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Icon Styling --- */
+.pillar-icon-bg {
+    width: 70px;
+    height: 70px;
+    background-color: #e0f2ff; /* Very light blue background */
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.pillar-icon {
+    font-size: 30px;
+    color: #4c8bf5; /* Bright blue icon color */
+}
+
+/* --- Text Styling --- */
+.pillar-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2a3a5b; /* Dark blue/navy color */
+    margin: 0 0 15px 0;
+}
+
+.pillar-text {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #555;
+    margin: 0;
+}
+/* --- Variables --- */
+:root {
+    --primary-blue: #0A3D62; /* Dark blue for team card footer */
+    --dark-blue-bg: #1A2E65; /* Dark blue background for the CTA card */
+    --light-green: #6FCF4B;  /* Green for the CTA primary button */
+    --light-bg: #F0F2F5; /* Overall section background */
+    --card-bg: #FFFFFF;
+    --text-color-light: #FFFFFF;
+    --text-color-dark: #2a3a5b; /* Dark color for main titles */
+    --gap: 30px; /* Standard spacing between cards */
+    --cta-light-gray-btn: #E0E0E0; /* Light gray for the CTA secondary button */
+}
+
+/* --- Base Layout --- */
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--light-bg);
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.core-values-section-detail {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px 60px 20px;
+}
+
+.pillars-container {
+    padding-bottom: 60px; /* Space above CTA card */
+}
+
+/* ---------------------------------------------------- */
+/* --- 1. CORE VALUES PILLARS STYLING --- */
+/* ---------------------------------------------------- */
+.pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: var(--gap);
+    margin-bottom: 40px;
+}
+
+.pillar-card {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.pillar-icon-bg {
+    width: 60px;
+    height: 60px;
+    background-color: #E6EFFF; 
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 15px auto;
+}
+
+.pillar-icon {
+    font-size: 24px;
+    color: var(--text-color-dark);
+}
+
+.pillar-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-color-dark);
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.pillar-text {
+    font-size: 15px;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* ---------------------------------------------------- */
+/* --- 2. TEAM SECTION STYLING (Header and Cards) --- */
+/* ---------------------------------------------------- */
+.team-section-header {
+    padding-top: 20px;
+    text-align: center;
+    margin-bottom: 40px; 
+}
+
+.team-title {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--text-color-dark);
+    margin-bottom: 5px;
+}
+
+.team-subtitle {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 0;
+}
+
+/* Team Cards Grid (2x3 Layout) */
+.team-cards-container {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: var(--gap);
+    justify-content: center;
+    margin-bottom: 60px; /* Space before CTA card */
+}
+
+.team-card {
+    background-color: var(--card-bg);
+    width: calc(33.333% - (var(--gap) * 2 / 3)); 
+    min-width: 250px;
+    max-width: 350px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.card-image-container {
+    width: 100%;
+    aspect-ratio: 1 / 1; 
+    background-color: #F8F8F8;
+}
+
+.card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card-info {
+    background-color: var(--primary-blue);
+    color: var(--text-color-light);
+    padding: 15px 20px;
+    text-align: center;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.name {
+    margin: 0;
+    font-size: 1.25em;
+    font-weight: bold;
+}
+
+.title {
+    margin: 5px 0 0 0;
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+/* ---------------------------------------------------- */
+/* --- 3. CTA CARD STYLING --- */
+/* ---------------------------------------------------- */
+.cta-card-container {
+    /* Ensures the CTA card stays within the max width of the section */
+    margin: 0 auto; 
+    padding: 0 20px; 
+}
+
+.cta-card {
+    background-color: var(--dark-blue-bg);
+    border-radius: 12px;
+    padding: 50px 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    color: var(--text-color-light);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.cta-title {
+    font-size: 2.5em;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.cta-description {
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 0.9;
+}
+
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px; 
+    flex-wrap: wrap; 
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    border: 2px solid transparent; 
+}
+
+/* Primary Button (Green) */
+.primary-btn {
+    background-color: var(--light-green);
+    color: var(--text-color-light);
+    border-color: var(--light-green);
+}
+
+.primary-btn:hover {
+    background-color: #5bb33b; 
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Secondary Button (White/Light Gray) */
+.secondary-btn {
+    background-color: var(--cta-light-gray-btn);
+    color: var(--dark-blue-bg); 
+    border-color: var(--cta-light-gray-btn);
+}
+
+.secondary-btn:hover {
+    background-color: #d0d0d0; 
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* ---------------------------------------------------- */
+/* --- RESPONSIVE ADJUSTMENTS --- */
+/* ---------------------------------------------------- */
+/* Tablet breakpoint (Below 992px) */
+@media (max-width: 992px) {
+    .pillars-grid {
+        grid-template-columns: repeat(2, 1fr); 
+    }
+    
+    .team-card {
+        width: calc(50% - (var(--gap) / 2)); 
+    }
+}
+
+/* Mobile breakpoint (Below 600px) */
+@media (max-width: 600px) {
+    .pillars-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .team-card {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .cta-title {
+        font-size: 2em;
+    }
+
+    .cta-buttons {
+        flex-direction: column; 
+        gap: 15px;
+    }
+
+    .btn {
+        width: 100%; 
+        max-width: 250px; 
+        margin: 0 auto;
+    }
+}
+/* Spacer for demonstration - remove in a real project */
+div[style="min-height: 80vh;"] {
+    flex-grow: 1; /* Pushes footer down */
+}
+
+.site-footer {
+    background-color: #4a338a; /* Dark purple background for the footer */
+    color: #ffffff;
+    padding: 60px 0 20px 0; /* Top, Right/Left, Bottom padding */
+    font-size: 15px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap; /* Allows columns to wrap on smaller screens */
+    margin-bottom: 40px;
+}
+
+.footer-brand {
+    flex: 1; /* Allow brand column to take more space if available */
+    min-width: 200px; /* Minimum width for the brand column */
+    margin-bottom: 30px; /* Space for responsive layout */
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: #ffffff;
+}
+
+.footer-column {
+    flex: 1; /* Each column takes equal space */
+    min-width: 150px; /* Minimum width for each column */
+    margin-bottom: 30px; /* Space for responsive layout */
+}
+
+.footer-column h3 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #ffffff;
+    text-decoration: underline; /* Underline for column headers */
+    text-underline-offset: 8px; /* Space between text and underline */
+    text-decoration-thickness: 1px; /* Thickness of underline */
+    text-decoration-color: rgba(255, 255, 255, 0.4); /* Lighter underline color */
+}
+
+.footer-nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-nav-list li {
+    margin-bottom: 12px;
+}
+
+.footer-nav-list a {
+    color: #cccccc; /* Lighter text for links */
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-nav-list a:hover {
+    color: #ffffff; /* White on hover */
+    text-decoration: underline;
+}
+
+/* --- Social Links Styling --- */
+.social-links {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+    justify-content: flex-start; /* Align social icons to the left */
+}
+
+.social-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background-color: #6a57ae; /* Slightly lighter purple for social icons */
+    border-radius: 8px; /* Rounded square shape */
+    color: white;
+    font-size: 18px;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.social-icon:hover {
+    background-color: #8a70d8; /* Even lighter purple on hover */
+    transform: translateY(-3px);
+}
+
+/* --- Footer Bottom (Copyright) --- */
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.2); /* Separator line */
+    padding-top: 25px;
+    text-align: center;
+    color: #cccccc;
+    margin-top: 20px;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    .footer-top {
+        flex-direction: column; /* Stack columns vertically */
+        align-items: center; /* Center items when stacked */
+    }
+    .footer-brand, .footer-column {
+        min-width: unset; /* Remove min-width to allow full width */
+        width: 100%;
+        text-align: center;
+        margin-bottom: 40px; /* More space between stacked sections */
+    }
+    .footer-column h3 {
+        text-align: center; /* Center header for stacked columns */
+    }
+    .footer-nav-list {
+        text-align: center; /* Center list items */
+    }
+    .social-links {
+        justify-content: center; /* Center social icons */
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 24px;
+    }
+    .site-footer {
+        padding: 40px 0 15px 0;
+    }
+}
+</style>
+</head>
+<body>
+    <header class="navbar-header">
+        <div class="navbar-container">
+            <a href="#" class="logo">Thememarket</a>
+            
+            <nav class="nav-links">
+                <ul>
+                    <li><a href="#" class="nav-link active" style="color: white;">Home</a></li>
+                    
+                    <li class="dropdown themes-dropdown">
+                        <a href="themes.html" class="nav-link themes-link" style="color: white;">Themes</a>
+                        <ul class="dropdown-content themes-menu">
+                            <li><a href="#">Business Themes</a></li>
+                            <li><a href="#">Portfolio Themes</a></li>
+                            <li><a href="#">Blog Themes</a></li>
+                            <li><a href="#">E - Commerce Themes</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="dropdown templates-dropdown">
+                        <a href="template.html" class="nav-link templates-link" style="color: white;">Templates</a>
+                        <ul class="dropdown-content templates-menu">
+                            <li><a href="#">Landing Page Templates</a></li>
+                            <li><a href="#">Portfolio Templates</a></li>
+                            <li><a href="#">E-commerce Templates</a></li>
+                            <li><a href="#">Resume Templates</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li><a href="about.html" class="nav-link" style="color: white;">About Us</a></li>
+                    <li><a href="contact.html" class="nav-link" style="color: white;">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="nav-icons">
+                <a href="icon.html" class="icon-link" style="color: white;">👤</a>
+                <a href="addtocart.html" class="icon-link">🛒</a>
+            </div>
+        </div>
+    </header> 
+    <section class="hero-section">
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <h1 class="hero-title-top">Creative Solutions for <br> Modern Brands.</h1>
+                
+                <h2 class="hero-title-main">Empowering Creators Worldwide</h2>
+                
+                <form class="hero-search-form">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" 
+                           placeholder="Search for WordPress, E commerce..." 
+                           class="hero-search-input"
+                           aria-label="Search for themes">
+                    <button type="submit" class="hero-search-button">Search</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    <section class="metrics-section">
+        <div class="metrics-container">
+            <hr class="section-divider">
+            
+            <h2 class="metrics-title">Save on UI Templates</h2>
+            
+            <div class="metric-cards-grid">
+                
+                <div class="metric-card">
+                    <div class="metric-icon-bg">
+                        <i class="fas fa-users metric-icon"></i>
+                    </div>
+                    <p class="metric-number">50K+</p>
+                    <p class="metric-label">Active Users</p>
+                </div>
+    
+                <div class="metric-card">
+                    <div class="metric-icon-bg">
+                        <i class="fas fa-chart-line metric-icon"></i>
+                    </div>
+                    <p class="metric-number">2.5M+</p>
+                    <p class="metric-label">Downloads</p>
+                </div>
+    
+                <div class="metric-card">
+                    <div class="metric-icon-bg">
+                        <i class="fas fa-ribbon metric-icon"></i>
+                    </div>
+                    <p class="metric-number">15K+</p>
+                    <p class="metric-label">Products</p>
+                </div>
+    
+                <div class="metric-card">
+                    <div class="metric-icon-bg">
+                        <i class="fas fa-globe metric-icon"></i>
+                    </div>
+                    <p class="metric-number">150+</p>
+                    <p class="metric-label">Countries</p>
+                </div>
+    
+            </div>
+        </div>
+    </section>
+    <section class="pillars-section">
+        <div class="pillars-container">
+            
+            <div class="pillars-grid">
+                
+                <div class="pillar-card">
+                    <div class="pillar-icon-bg">
+                        <i class="fas fa-bullseye pillar-icon"></i> 
+                    </div>
+                    <h3 class="pillar-title">Our Mission</h3>
+                    <p class="pillar-text">
+                        To democratize web design by providing high-quality, affordable templates and 
+                        themes that empower creators to build stunning websites without barriers.
+                    </p>
+                </div>
+    
+                <div class="pillar-card">
+                    <div class="pillar-icon-bg">
+                        <i class="fas fa-eye pillar-icon"></i>
+                    </div>
+                    <h3 class="pillar-title">Our Vision</h3>
+                    <p class="pillar-text">
+                        To be the world’s most trusted marketplace for web templates and 
+                        themes, known for quality, innovation, and exceptional customer experience.
+                    </p>
+                </div>
+    
+                <div class="pillar-card">
+                    <div class="pillar-icon-bg">
+                        <i class="fas fa-cogs pillar-icon"></i>
+                    </div>
+                    <h3 class="pillar-title">Our Impact</h3>
+                    <p class="pillar-text">
+                        We've helped over 50,000 creators launch their websites, saving millions in 
+                        development costs and countless hours of work.
+                    </p>
+                </div>
+    
+            </div>
+    
+            <div class="core-values-section">
+                <h2 class="core-values-title">Our Core Values</h2>
+                <p class="core-values-subtitle">The principles that guide everything we do</p>
+            </div>
+            
+        </div>
+    </section>
+   
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Company About Us Page</title>
+        <style>
+            /* CSS will go here */
+        </style>
+    </head>
+    <body>
+    
+        <section class="core-values-section-detail">
+            <div class="pillars-container">
+                
+                <div class="pillars-grid">
+                    
+                    <div class="pillar-card">
+                        <div class="pillar-icon-bg">
+                            <i class="fas fa-headset pillar-icon"></i> 
+                        </div>
+                        <h3 class="pillar-title">Customer First</h3>
+                        <p class="pillar-text">
+                            Everything we do starts with our customers. We listen, adapt, and 
+                            continuously improve to deliver the best experience.
+                        </p>
+                    </div>
+        
+                    <div class="pillar-card">
+                        <div class="pillar-icon-bg">
+                            <i class="fas fa-eye pillar-icon"></i>
+                        </div>
+                        <h3 class="pillar-title">Quality Excellence</h3>
+                        <p class="pillar-text">
+                            We maintain the highest standards for every theme and template. Each product 
+                            is carefully reviewed and tested.
+                        </p>
+                    </div>
+        
+                    <div class="pillar-card">
+                        <div class="pillar-icon-bg">
+                            <i class="fas fa-cogs pillar-icon"></i>
+                        </div>
+                        <h3 class="pillar-title">Innovation</h3>
+                        <p class="pillar-text">
+                            We stay ahead of design trends and technology to provide cutting-edge 
+                            solutions for modern web development.
+                        </p>
+                    </div>
+                    
+                </div>
+                
+                <div class="team-section-header">
+                    <h2 class="team-title">Meet Our Team</h2>
+                    <p class="team-subtitle">The passionate people behind the platform</p>
+                </div>
+                
+                <div class="team-cards-container">
+                    <div class="team-card">
+                        <div class="card-image-container">
+                            <img src="image1.png" alt="Photo of Sarah Johnson" class="card-image">
+                        </div>
+                        <div class="card-info">
+                            <h3 class="name">Sarah Johnson</h3>
+                            <p class="title">CEO & Founder</p>
+                        </div>
+                    </div>
+        
+                    <div class="team-card">
+                        <div class="card-image-container">
+                            <img src="image2.png" alt="Photo of Michael Chen" class="card-image">
+                        </div>
+                        <div class="card-info">
+                            <h3 class="name">Michael Chen</h3>
+                            <p class="title">CTO</p>
+                        </div>
+                    </div>
+        
+                    <div class="team-card">
+                        <div class="card-image-container">
+                            <img src="image3.png" alt="Photo of Emily Rodriguez" class="card-image">
+                        </div>
+                        <div class="card-info">
+                            <h3 class="name">Emily Rodriguez</h3>
+                            <p class="title">Head of Design</p>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card">
+                        <div class="card-image-container">
+                            <img src="image4.png" alt="Photo of David Park" class="card-image">
+                        </div>
+                        <div class="card-info">
+                            <h3 class="name">David Park</h3>
+                            <p class="title">VP of Product</p>
+                        </div>
+                    </div>
+        
+                    <div class="team-card">
+                        <div class="card-image-container">
+                            <img src="image5.png" alt="Photo of James Wilson" class="card-image">
+                        </div>
+                        <div class="card-info">
+                            <h3 class="name">James Wilson</h3>
+                            <p class="title">Head of Customer Success</p>
+                        </div>
+                    </div>
+        
+                    <div class="team-card">
+                        <div class="card-image-container">
+                            <img src="image6.png" alt="Photo of Lisa Anderson" class="card-image">
+                        </div>
+                        <div class="card-info">
+                            <h3 class="name">Lisa Anderson</h3>
+                            <p class="title">Head of Marketing</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="cta-card-container">
+                    <div class="cta-card">
+                        <h2 class="cta-title">Ready to Start Creating?</h2>
+                        <p class="cta-description">
+                            Join thousands of designers and developers who trust our platform to 
+                            build amazing websites. Get started today.
+                        </p>
+                        <div class="cta-buttons">
+                            <a href="#" class="btn primary-btn">Brows Templates</a>
+                            <a href="#" class="btn secondary-btn">Contact</a>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+        <div style="min-height: 80vh;"></div> 
+
+        <footer class="site-footer">
+            <div class="footer-container">
+                <div class="footer-top">
+                    <div class="footer-brand">
+                        <h2 class="logo">ThemeMarket</h2>
+                        <ul class="footer-nav-list">
+                            <li><a href="#">All Items</a></li>
+                            <li><a href="#">WordPress Themes</a></li>
+                            <li><a href="#">HTML Templates</a></li>
+                            <li><a href="#">UI Templates</a></li>
+                            <li><a href="#">Plugins</a></li>
+                        </ul>
+                    </div>
+    
+                    <div class="footer-column">
+                        <h3>Company</h3>
+                        <ul class="footer-nav-list">
+                            <li><a href="#">About</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Contact</a></li>
+                            <li><a href="#">Press</a></li>
+                            <li><a href="#">Blog</a></li>
+                        </ul>
+                    </div>
+    
+                    <div class="footer-column">
+                        <h3>Support</h3>
+                        <ul class="footer-nav-list">
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">Documentation</a></li>
+                            <li><a href="#">Forums</a></li>
+                            <li><a href="#">Contact Support</a></li>
+                        </ul>
+                    </div>
+    
+                    <div class="footer-column">
+                        <h3>Legal</h3>
+                        <ul class="footer-nav-list">
+                            <li><a href="#">Terms of Service</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">License Agreement</a></li>
+                        </ul>
+                        <div class="social-links">
+                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="footer-bottom">
+                    <p>&copy; 2023 ThemeMarket. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    <script src="script.js"></script>
+</body>
+</html>

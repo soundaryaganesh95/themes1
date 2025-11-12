@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+       /* Basic Reset and Variables (Good practice) */
+       :root {
+    --primary-color: #4b0082; /* Deep violet/purple */
+    --link-color: white;
+    --active-underline: #8aff8a; /* Light green/yellow for the underline */
+    --hover-background: #f0f2f5; /* Light grey for dropdown hover */
+    --dark-purple: #4a338a; /* Header background color */
+    --text-dark: #444;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* 1. Header and Container Styling */
+.navbar-header {
+    background-color: var(--dark-purple);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    padding: 10px 0;
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo {
+    color: var(--link-color);
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+    font-family: sans-serif; 
+    letter-spacing: 0.5px;
+}
+
+/* --- Navigation Links (UL/LI) --- */
+.nav-links ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.nav-links li {
+    padding: 0 15px;
+    position: relative; /* KEY: For dropdown positioning */
+}
+
+.nav-link {
+    color: var(--link-color);
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 10px 0;
+    display: block;
+    position: relative; 
+}
+
+/* Underline Styles (Active/Hover) */
+.nav-link:after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    background-color: var(--active-underline); 
+    bottom: -5px; 
+    left: 0;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.nav-link:hover:after {
+    transform: scaleX(1);
+}
+
+.themes-link:after,
+.templates-link:after {
+    transform: scaleX(1);
+}
+
+/* --- Dropdown Menu Styles (Horizontal Layout) --- */
+.dropdown-content {
+    /* KEY 1: Hiding and Positioning the Container */
+    visibility: hidden; /* Use visibility for cleaner transition effect */
+    opacity: 0; 
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    
+    position: absolute;
+    top: 100%; 
+    left: 50%;
+    transform: translateX(-50%); 
+    
+    z-index: 10;
+    
+    /* KEY 2: Appearance and Layout */
+    background-color: white; 
+    border-radius: 4px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    padding: 15px 20px; 
+    list-style: none;
+    
+    display: flex; /* Define the internal layout as horizontal columns */
+    flex-wrap: nowrap; 
+    gap: 40px; 
+}
+
+/* 🔑 KEY 3: The Hover Trigger - Only show when hovering the parent li */
+.dropdown:hover .dropdown-content {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Style for the list items inside the dropdown (the columns) */
+.dropdown-content li {
+    padding: 0; 
+    width: auto; 
+    flex-shrink: 0; 
+    position: unset; 
+}
+
+.dropdown-content a {
+    color: var(--text-dark); 
+    padding: 5px 0; 
+    font-size: 16px;
+    font-weight: normal;
+    white-space: nowrap; 
+    display: block;
+}
+
+.dropdown-content a:after {
+    content: none; 
+}
+
+.dropdown-content a:hover {
+    background-color: transparent;
+    color: var(--dark-purple); 
+}
+
+/* --- Nav Icons --- */
+.nav-icons {
+    display: flex;
+    align-items: center;
+    font-size: 1.5em; 
+}
+
+.nav-icons a {
+    color: var(--link-color);
+    text-decoration: none;
+    margin-left: 20px;
+    transition: color 0.3s;
+}
+
+.nav-icons a:hover {
+    color: lightgray;
+}
+/* --- Sign-in Modal Styling --- */
+.sign-in-modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1000; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0,0,0,0.6); /* Black w/ opacity */
+    justify-content: center; /* Center horizontally */
+    align-items: center; /* Center vertically */
+}
+
+.sign-in-modal-content {
+    background-color: #fff;
+    margin: auto;
+    border-radius: 15px;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+    display: flex; /* Use flex for two-panel layout */
+    max-width: 900px; /* Adjust as needed */
+    width: 90%;
+    min-height: 550px; /* Minimum height to show circles */
+    overflow: hidden; /* To contain the circles */
+    position: relative; /* For absolute positioning of circles */
+}
+
+/* --- Left Decorative Panel --- */
+.modal-left-panel {
+    flex: 1; /* Takes up one part of the space */
+    background: linear-gradient(135deg, #4b3e8c, #6c5bd6); /* Purple gradient */
+    position: relative;
+    overflow: hidden; /* Important for the circles */
+    display: none; /* Hidden by default on small screens, shown on larger */
+}
+
+@media (min-width: 768px) {
+    .modal-left-panel {
+        display: block; /* Show on larger screens */
+    }
+}
+
+.circle {
+    background-color: #5a7ddf; /* Blue color for circles */
+    border-radius: 50%;
+    position: absolute;
+    opacity: 0.8;
+}
+
+.large-circle-1 {
+    width: 400px;
+    height: 400px;
+    top: -100px;
+    left: -150px;
+}
+.large-circle-2 {
+    width: 300px;
+    height: 300px;
+    bottom: -150px;
+    left: -50px;
+}
+.medium-circle-1 {
+    width: 200px;
+    height: 200px;
+    top: 50%;
+    right: -100px;
+    transform: translateY(-50%);
+}
+.small-circle-1 {
+    width: 100px;
+    height: 100px;
+    bottom: 20px;
+    right: 20px;
+}
+
+/* --- Right Form Panel --- */
+.modal-right-panel {
+    flex: 1.2; /* Takes up slightly more space for the form */
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Center content vertically */
+    align-items: center; /* Center content horizontally */
+    position: relative; /* For close button */
+    text-align: center;
+}
+
+.close-modal-btn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    color: #aaa;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-modal-btn:hover,
+.close-modal-btn:focus {
+    color: #777;
+}
+
+.form-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.sign-in-form {
+    width: 100%;
+    max-width: 300px; /* Max width for form elements */
+    margin-bottom: 20px;
+}
+
+.sign-in-form .form-group {
+    margin-bottom: 15px;
+}
+
+.sign-in-form input[type="text"],
+.sign-in-form input[type="email"],
+.sign-in-form input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+
+.sign-in-form input:focus {
+    border-color: #6c5bd6;
+}
+
+.terms-checkbox {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Align checkbox to the left */
+    font-size: 14px;
+    margin-bottom: 20px;
+    width: 100%;
+    max-width: 300px;
+}
+
+.terms-checkbox input[type="checkbox"] {
+    margin-right: 10px;
+    accent-color: #6c5bd6; /* Style checkbox color */
+}
+
+.terms-checkbox label {
+    color: #666;
+    text-align: left;
+}
+
+.terms-checkbox label a {
+    color: #6c5bd6;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.terms-checkbox label a:hover {
+    text-decoration: underline;
+}
+
+.create-account-btn {
+    width: 100%;
+    max-width: 300px;
+    padding: 12px 20px;
+    background-color: #8ac13f; /* Green button */
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.create-account-btn:hover {
+    background-color: #78a937;
+}
+
+.or-divider {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 300px;
+    margin: 20px 0;
+    color: #aaa;
+    font-size: 14px;
+}
+
+.or-divider::before,
+.or-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background-color: #eee;
+    margin: 0 10px;
+}
+
+.google-sign-in-btn {
+    width: 100%;
+    max-width: 300px;
+    padding: 10px 20px;
+    background-color: white;
+    color: #333;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background-color 0.2s, border-color 0.2s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.google-sign-in-btn:hover {
+    background-color: #f5f5f5;
+    border-color: #ccc;
+}
+
+.google-sign-in-btn img {
+    width: 20px;
+    height: 20px;
+}
+
+.login-prompt {
+    font-size: 15px;
+    color: #666;
+    margin-top: 25px;
+}
+
+.login-prompt a {
+    color: #d63384; /* Reddish pink for "Log in" */
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-prompt a:hover {
+    text-decoration: underline;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 767px) {
+    .sign-in-modal-content {
+        width: 95%;
+        max-width: 400px; /* Make modal smaller for mobile */
+    }
+    .modal-right-panel {
+        flex: 1; /* Take full width */
+        padding: 30px 20px; /* Adjust padding */
+    }
+    .form-title {
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+    .terms-checkbox,
+    .sign-in-form,
+    .google-sign-in-btn,
+    .create-account-btn {
+        max-width: 100%; /* Allow elements to stretch */
+    }
+}
+</style>
+</head>
+<body>
+    <header class="navbar-header">
+        <div class="navbar-container">
+            <a href="#" class="logo">Thememarket</a>
+            
+            <nav class="nav-links">
+                <ul>
+                    <li><a href="#" class="nav-link active" style="color: white;">Home</a></li>
+                    
+                    <li class="dropdown themes-dropdown">
+                        <a href="themes.html" class="nav-link themes-link" style="color: white;">Themes</a>
+                        <ul class="dropdown-content themes-menu">
+                            <li><a href="#">Business Themes</a></li>
+                            <li><a href="#">Portfolio Themes</a></li>
+                            <li><a href="#">Blog Themes</a></li>
+                            <li><a href="#">E - Commerce Themes</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="dropdown templates-dropdown">
+                        <a href="template.html" class="nav-link templates-link" style="color: white;">Templates</a>
+                        <ul class="dropdown-content templates-menu">
+                            <li><a href="#">Landing Page Templates</a></li>
+                            <li><a href="#">Portfolio Templates</a></li>
+                            <li><a href="#">E-commerce Templates</a></li>
+                            <li><a href="#">Resume Templates</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li><a href="about.html" class="nav-link" style="color: white;">About Us</a></li>
+                    <li><a href="contact.html" class="nav-link" style="color: white;">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="nav-icons">
+                <a href="icon.html" class="icon-link" style="color: white;">👤</a>
+                <a href="addtocart.html" class="icon-link">🛒</a>
+            </div>
+        </div>
+    </header>
+    <div class="nav-right">
+        <a href="#" class="profile-icon-btn" id="openSignInModal">
+            <i class="fas fa-user-circle"></i> </a>
+        <a href="#" class="cart-icon-btn">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cart-count" class="cart-count">0</span>
+        </a>
+    </div>
+    <div id="signInModal" class="sign-in-modal">
+        <div class="sign-in-modal-content">
+            <div class="modal-left-panel">
+                <div class="circle large-circle-1"></div>
+                <div class="circle large-circle-2"></div>
+                <div class="circle medium-circle-1"></div>
+                <div class="circle small-circle-1"></div>
+            </div>
+    
+            <div class="modal-right-panel">
+                <span class="close-modal-btn" id="closeSignInModal">&times;</span>
+                <h2 class="form-title">Sign in</h2>
+    
+                <form class="sign-in-form">
+                    <div class="form-group">
+                        <input type="text" placeholder="Full name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email" required>
+                    </div>
+    
+                    <div class="terms-checkbox">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I understood the <a href="#">terms & policy</a>.</label>
+                    </div>
+    
+                    <button type="submit" class="create-account-btn">Create Account</button>
+                </form>
+    
+                <div class="or-divider">
+                    <span>OR</span>
+                </div>
+    
+                <button class="google-sign-in-btn">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Logo_2013_Google.png" alt="Google logo">
+                    Sign in with Google
+                </button>
+    
+                <p class="login-prompt">Already have an account? <a href="#">Log in</a></p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
